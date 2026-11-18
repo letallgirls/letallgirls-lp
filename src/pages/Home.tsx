@@ -4,6 +4,7 @@ import { DidiSection } from '../components/home/DidiSection'
 import { ProblemSection } from '../components/home/ProblemSection'
 import { ImpactSection } from '../components/home/ImpactSection'
 import { WhereWeWorkSection } from '../components/home/WhereWeWorkSection'
+import { AwardsSection } from '../components/home/AwardsSection'
 import { HelpSection } from '../components/home/HelpSection'
 
 export function Home() {
@@ -19,6 +20,7 @@ export function Home() {
       <ProblemSection />
       <ImpactSection />
       <WhereWeWorkSection />
+      <AwardsSection />
       <HelpSection />
     </>
   )
