@@ -1,5 +1,6 @@
 import { Seo } from '../components/Seo'
 import { HeroMission } from '../components/home/HeroMission'
+import { AwardLogosSection } from '../components/home/AwardLogosSection'
 import { DidiSection } from '../components/home/DidiSection'
 import { ProblemSection } from '../components/home/ProblemSection'
 import { ImpactSection } from '../components/home/ImpactSection'
@@ -16,6 +17,7 @@ export function Home() {
         path="/"
       />
       <HeroMission />
+      <AwardLogosSection />
       <DidiSection />
       <ProblemSection />
       <ImpactSection />
