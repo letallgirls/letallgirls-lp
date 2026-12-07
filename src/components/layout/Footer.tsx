@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import logo from '../../assets/images/logo-blu.png'
 import { GOFUNDME_URL, EXTERNAL_LINK_PROPS } from '../../constants/links'
+import { AwardLogos } from '../home/AwardLogos'
 
 const LINK_CLASS = 'hover:text-brave-primary transition-colors'
 
@@ -9,6 +10,7 @@ const exploreLinks = [
   { label: 'DIDI', href: '/#didi' },
   { label: 'Proven Impact', href: '/#impact' },
   { label: 'Where We Work', href: '/#where-we-work' },
+  { label: 'Awards', href: '/#awards' },
 ]
 
 export function Footer() {
@@ -69,6 +71,9 @@ export function Footer() {
             </ul>
           </div>
         </div>
+      </div>
+      <div className="max-w-7xl mx-auto mt-12 pt-10 border-t border-brave-primary/10">
+        <AwardLogos />
       </div>
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-brave-primary/10 flex flex-col md:flex-row justify-between gap-4 text-13 text-label text-night/50 font-medium">
         <span>© {year} LetAllGirls · 501(c)(3) Nonprofit</span>
