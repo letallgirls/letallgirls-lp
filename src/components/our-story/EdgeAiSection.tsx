@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
 import didiDevice from '../../assets/images/didi-device.png'
 import { Reveal } from '../ui/Reveal'
+import { HoverHighlight } from '../ui/HoverHighlight'
 
 const icon = (path: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-6">
@@ -100,20 +100,17 @@ export function EdgeAiSection() {
         <div className="grid sm:grid-cols-2">
           {principles.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className={`group relative h-full p-8 md:p-10 border-brave-primary/10 ${
+              <HoverHighlight
+                className={`h-full p-8 md:p-10 border-brave-primary/10 ${
                   i % 2 === 0 ? 'sm:border-r' : ''
                 } ${i < principles.length - 2 ? 'border-b' : ''}`}
               >
-                <span className="absolute left-0 top-0 bottom-0 w-0.5 origin-center scale-y-0 bg-brave-primary transition-transform duration-300 group-hover:scale-y-100" />
                 <div className="mb-5 text-brave-primary/70 transition-colors group-hover:text-brave-primary">
                   {p.icon}
                 </div>
                 <h3 className="text-20 font-semibold mb-2">{p.title}</h3>
                 <p className="text-night/60 font-medium leading-[1.4]">{p.body}</p>
-              </motion.div>
+              </HoverHighlight>
             </Reveal>
           ))}
         </div>

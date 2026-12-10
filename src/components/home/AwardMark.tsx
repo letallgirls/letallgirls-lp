@@ -20,7 +20,6 @@ export function AwardMark({
       <span
         role="img"
         aria-label={o.name}
-        title={o.name}
         className={`inline-flex items-center font-bold tracking-tight leading-none text-night ${wordmarkClass} ${className}`}
       >
         {o.wordmark}

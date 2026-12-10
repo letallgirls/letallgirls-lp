@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../ui/Reveal'
+import { HoverHighlight } from '../ui/HoverHighlight'
 import { GOFUNDME_URL, EXTERNAL_LINK_PROPS } from '../../constants/links'
 
 type Way = {
@@ -81,7 +82,7 @@ function CardCta({ way }: { way: Way }) {
 
 export function WaysToHelp() {
   return (
-    <section className="py-24 px-6">
+    <section id="ways" className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
         <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div className="max-w-2xl">
@@ -102,19 +103,21 @@ export function WaysToHelp() {
           {ways.map((way) => (
             <article
               key={way.title}
-              className={`relative p-8 md:p-10 flex flex-col border-r border-b border-night/10 ${
-                way.highlight ? 'bg-brave-light/50' : ''
-              }`}
+              className={`border-r border-b border-night/10 ${way.highlight ? 'bg-brave-light/50' : ''}`}
             >
-              {way.highlight && (
-                <span className="absolute top-8 right-8 md:top-10 md:right-10 text-13 text-label font-semibold text-brave-primary uppercase tracking-widest">
-                  Recommended
-                </span>
-              )}
-              <div className="text-brave-primary mb-5">{way.icon}</div>
-              <h3 className="text-20 font-semibold mb-2.5 leading-tight text-night">{way.title}</h3>
-              <p className="text-16 text-night/60 font-medium leading-[1.5] flex-1 mb-6">{way.body}</p>
-              <CardCta way={way} />
+              <HoverHighlight className="h-full p-8 md:p-10 flex flex-col">
+                {way.highlight && (
+                  <span className="absolute top-8 right-8 md:top-10 md:right-10 text-13 text-label font-semibold text-brave-primary uppercase tracking-widest">
+                    Recommended
+                  </span>
+                )}
+                <div className="mb-5 text-brave-primary/70 transition-colors group-hover:text-brave-primary">
+                  {way.icon}
+                </div>
+                <h3 className="text-20 font-semibold mb-2.5 leading-tight text-night">{way.title}</h3>
+                <p className="text-16 text-night/60 font-medium leading-[1.5] flex-1 mb-6">{way.body}</p>
+                <CardCta way={way} />
+              </HoverHighlight>
             </article>
           ))}
         </Reveal>

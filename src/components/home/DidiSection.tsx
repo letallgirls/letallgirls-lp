@@ -3,7 +3,7 @@ import { Reveal } from '../ui/Reveal'
 import didiDevice from '../../assets/images/didi-device.png'
 import stepSetup from '../../assets/images/step-setup-tanzania.png'
 import stepConnect from '../../assets/images/gadget-photo.jpg'
-import stepLearn from '../../assets/images/hero-stack-reading.png'
+import stepLearn from '../../assets/images/step-learn-south-africa.jpg'
 
 const didiCapabilities = [
   { title: 'Works 100% offline', body: 'No internet connection required, ever.' },
@@ -32,7 +32,15 @@ const callouts: {
   { ...didiCapabilities[5], side: 'right', label: { x: 84, y: 82 }, anchor: { x: 64, y: 68 } },
 ]
 
-const steps = [
+const steps: {
+  step: string
+  title: string
+  body: string
+  image: string
+  alt?: string
+  objectPosition?: string
+  rotation: number
+}[] = [
   {
     step: '01',
     title: 'Set up in a classroom or library.',
@@ -52,6 +60,9 @@ const steps = [
     title: 'Learn.',
     body: "Students explore dozens of curated resources or ask DIDI's AI a question directly.",
     image: stepLearn,
+    alt: 'Learners in a classroom in South Africa',
+    // The photo is landscape: keep the lit screen and the two learners in front of it inside the 4:5 crop.
+    objectPosition: '35% center',
     rotation: -1,
   },
 ]
@@ -244,8 +255,9 @@ function HowItWorksSteps() {
                     <div className="img-grain aspect-[4/5] overflow-hidden rounded-[2px]">
                       <img
                         src={step.image}
-                        alt={step.title}
+                        alt={step.alt ?? step.title}
                         className="h-full w-full object-cover"
+                        style={step.objectPosition ? { objectPosition: step.objectPosition } : undefined}
                         loading="lazy"
                       />
                     </div>

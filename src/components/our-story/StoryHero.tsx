@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import storyIllustration from '../../assets/images/story-illustration.jpg'
+import storyPhoto from '../../assets/images/story-learners-south-africa.jpg'
 import { Reveal } from '../ui/Reveal'
 import { IllustratedHero } from '../ui/IllustratedHero'
 import { GOFUNDME_URL, EXTERNAL_LINK_PROPS } from '../../constants/links'
@@ -36,14 +36,16 @@ export function StoryHero() {
       }
       media={
         <img
-          src={storyIllustration}
-          alt="A schoolgirl reading under a mango tree, editorial illustration"
-          width={1024}
-          height={1280}
-          className="w-full h-auto block mix-blend-multiply"
+          src={storyPhoto}
+          alt="Learners in maroon school uniforms posing for a group photo in a computer lab"
+          width={946}
+          height={630}
+          // Landscape photo: from lg up it is shown as a 4:5 portrait, framed on the learners.
+          className="w-full h-auto block rounded-2xl lg:aspect-[4/5] lg:object-cover"
+          style={{ objectPosition: '30% center' }}
         />
       }
-      caption="Illustration · Under the mango tree"
+      caption="Learners at Moshesh Primary School"
       ctas={
         <>
           <a

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { GOFUNDME_URL, EXTERNAL_LINK_PROPS } from '../../constants/links'
 import { Reveal } from '../ui/Reveal'
+import { CopyEmailLink } from './CopyEmailLink'
 
 // TODO: confirm the correct public contact address before launch.
 const CONTACT_EMAIL = 'hello@letallgirls.org'
@@ -67,9 +68,7 @@ function MethodLink({ m }: { m: Method }) {
       {m.cta}
     </a>
   ) : m.href.startsWith('mailto:') ? (
-    <a href={m.href} className={className}>
-      {m.cta}
-    </a>
+    <CopyEmailLink email={m.cta} className={className} />
   ) : (
     <Link to={m.href} className={className}>
       {m.cta}
