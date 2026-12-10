@@ -7,14 +7,37 @@ import babsonLogo from '../assets/images/awards/babson.png'
 export const IF_WINNER_URL =
   'https://ifdesign.com/en/winner-ranking/project/didi-offline-ai-tutor-for-schools/812961'
 
-/** The organizations behind the awards, once each, for the logo rows. */
+/**
+ * The organizations behind the awards, once each, for the logo rows.
+ * `recognition` is the one sentence shown when a logo is hovered: what that organization gave LetAllGirls.
+ */
 export const awardOrgs = {
-  if: { name: 'iF International Forum Design', logo: ifLogo },
+  if: {
+    name: 'iF International Forum Design',
+    logo: ifLogo,
+    recognition: 'Winner of the iF Social Impact Prize 2026, for quality education.',
+  },
   // GSEA has no public logo of its own, so it shows as a text wordmark.
-  gsea: { name: "Global Student Entrepreneur Awards, by the Entrepreneurs' Organization", wordmark: 'GSEA' },
-  fetch: { name: 'Fetch', logo: fetchLogo },
-  efest: { name: 'e-Fest, University of St. Thomas', logo: efestLogo },
-  babson: { name: 'Babson College', logo: babsonLogo },
+  gsea: {
+    name: "Global Student Entrepreneur Awards, by the Entrepreneurs' Organization",
+    wordmark: 'GSEA',
+    recognition: 'Top 6 in the world at the GSEA Global Finals 2026, after winning GSEA North America.',
+  },
+  fetch: {
+    name: 'Fetch',
+    logo: fetchLogo,
+    recognition: '1st place at Fetch Defeat the Odds 2026, at the Boston Globe Tech Innovation Summit.',
+  },
+  efest: {
+    name: 'e-Fest, University of St. Thomas',
+    logo: efestLogo,
+    recognition: 'Potential for Impact and Ready for Market awards at e-Fest 2025.',
+  },
+  babson: {
+    name: 'Babson College',
+    logo: babsonLogo,
+    recognition: 'Selected for the Babson Butler Fast Track.',
+  },
 } as const
 
 export type AwardOrgKey = keyof typeof awardOrgs

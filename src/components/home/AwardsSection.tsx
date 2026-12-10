@@ -30,21 +30,23 @@ function PrizeLabel() {
 /** The newest award, shown large with the jury statement. */
 function FeaturedPrize() {
   return (
-    <article className={`${CARD_CLASS} h-full p-8 md:p-10 flex flex-col gap-8`}>
-      <PrizeLabel />
-      <div>
-        <span className="text-13 text-label font-semibold uppercase tracking-widest text-blossom-extra">
-          Winner · 2026
-        </span>
-        <h3 className="text-25 md:text-31 font-semibold mt-2 leading-[1.2]">iF Social Impact Prize</h3>
-        <p className="mt-3 text-night/60 font-medium leading-[1.5] max-w-xl">
-          From iF International Forum Design, the organization behind the iF Design Award. Given to
-          DIDI: Offline AI Tutor for Schools, in the category UN Sustainable Development Goal 4,
-          Quality Education.
-        </p>
+    <article className={`${CARD_CLASS} p-8 md:p-10 flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center`}>
+      <div className="flex flex-col gap-8">
+        <PrizeLabel />
+        <div>
+          <span className="text-13 text-label font-semibold uppercase tracking-widest text-blossom-extra">
+            Winner · 2026
+          </span>
+          <h3 className="text-25 md:text-31 font-semibold mt-2 leading-[1.2]">iF Social Impact Prize</h3>
+          <p className="mt-3 text-night/60 font-medium leading-[1.5] max-w-xl">
+            From iF International Forum Design, the organization behind the iF Design Award. Given to
+            DIDI: Offline AI Tutor for Schools, in the category UN Sustainable Development Goal 4,
+            Quality Education.
+          </p>
+        </div>
       </div>
 
-      <figure className="mt-auto pl-6 border-l-4 border-brave-primary/30">
+      <figure className="pl-6 border-l-4 border-brave-primary/30">
         <blockquote className="text-16 md:text-20 leading-[1.6] font-medium text-night/80 italic tracking-tight">
           "{juryStatement}"
         </blockquote>
@@ -63,7 +65,7 @@ function FeaturedPrize() {
   )
 }
 
-/** One of the two awards next to the iF prize: logo, one big number, a line of context. */
+/** One of the two awards under the iF prize: logo, one big number, a line of context. */
 function HeadlineCard({ award }: { award: HeadlineAward }) {
   return (
     <article className={`${CARD_CLASS} h-full p-8 md:p-10 flex flex-col`}>
@@ -104,17 +106,15 @@ export function AwardsSection() {
           </p>
         </Reveal>
 
-        <div className="grid lg:grid-cols-12 gap-6">
-          <Reveal className="lg:col-span-7" delay={0.05}>
-            <FeaturedPrize />
-          </Reveal>
-          <div className="lg:col-span-5 grid gap-6">
-            {headlineAwards.map((a, i) => (
-              <Reveal key={a.title} delay={0.1 + 0.05 * i}>
-                <HeadlineCard award={a} />
-              </Reveal>
-            ))}
-          </div>
+        <Reveal delay={0.05}>
+          <FeaturedPrize />
+        </Reveal>
+        <div className="mt-6 grid md:grid-cols-2 gap-6">
+          {headlineAwards.map((a, i) => (
+            <Reveal key={a.title} delay={0.1 + 0.05 * i}>
+              <HeadlineCard award={a} />
+            </Reveal>
+          ))}
         </div>
 
         <Reveal delay={0.1} className="mt-16">

@@ -1,9 +1,9 @@
 import { Reveal } from '../ui/Reveal'
 import { ExpandableGallery } from '../ui/ExpandableGallery'
 import { GOFUNDME_URL, EXTERNAL_LINK_PROPS } from '../../constants/links'
-import classroomPhoto from '../../assets/images/hero-stack-classroom.png'
-import pledgePhoto from '../../assets/images/hero-stack-pledge.png'
-import readingPhoto from '../../assets/images/hero-stack-reading.png'
+import classroomPhoto from '../../assets/images/help-classroom.jpg'
+import eventPhoto from '../../assets/images/gallery-3.jpg'
+import smilePhoto from '../../assets/images/gallery-7.jpg'
 import mentorshipPhoto from '../../assets/images/gallery-4.jpg'
 import teamPhoto from '../../assets/images/gallery-1.jpg'
 
@@ -22,8 +22,8 @@ const model = [
 
 const galleryImages = [
   { src: classroomPhoto, alt: 'Girls listening attentively in a classroom in South Sudan' },
-  { src: pledgePhoto, alt: 'Students standing together at a school assembly in South Sudan' },
-  { src: readingPhoto, alt: 'A girl reading a worn notebook outdoors' },
+  { src: eventPhoto, alt: 'Students in school uniform seated at an event' },
+  { src: smilePhoto, alt: 'A student smiling in a classroom' },
   { src: mentorshipPhoto, alt: 'A speaker addressing a girls’ mentorship event' },
   { src: teamPhoto, alt: 'Young professionals from the LetAllGirls community' },
 ]
